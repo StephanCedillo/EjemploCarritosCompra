@@ -5,12 +5,14 @@ import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import javax.swing.JInternalFrame;
 import javax.swing.JOptionPane;
+import ups.edu.ec.carrito.dao.ProductoDAO;
 import ups.edu.ec.carrito.dao.ProductoDAOMemoria;
 import ups.edu.ec.carrito.models.Producto;
 import ups.edu.ec.carrito.views.ActualizarProductoView;
 import ups.edu.ec.carrito.views.BusquedaProductoView;
 import ups.edu.ec.carrito.views.CrearProductoView;
 import ups.edu.ec.carrito.views.EliminarProductoView;
+import ups.edu.ec.carrito.views.ProductoPanel;
 
 /**
  *
@@ -18,19 +20,17 @@ import ups.edu.ec.carrito.views.EliminarProductoView;
  */
 public class ProductoController {
 
-    private ProductoDAOMemoria memoriaTemporal;
+    private ProductoDAO memoria;
     private CrearProductoView crearProductoView;
     private BusquedaProductoView busquedaProductoView;
     private EliminarProductoView eliminarProductoView;
     private ActualizarProductoView actualizarProductoView;
     
 
-    public ProductoController() {
 
-    }
 
     public ProductoController(ProductoDAOMemoria memoriaTemporal,CrearProductoView crearProductoView, BusquedaProductoView busquedaProductoView, EliminarProductoView eliminarProductoView, ActualizarProductoView actualizarProductoView) {
-        this.memoriaTemporal = memoriaTemporal;
+        this.memoria = memoriaTemporal;
         this.crearProductoView = crearProductoView;
         this.busquedaProductoView = busquedaProductoView;
         this.eliminarProductoView = eliminarProductoView;
@@ -48,51 +48,44 @@ public class ProductoController {
     }
     
 
-    public ProductoController(JInternalFrame ventana, ProductoDAOMemoria memoriaTemporal) {
-        this.memoriaTemporal = memoriaTemporal;
-    }
 
     
   
     public void crearProducto() {
         int codigo = Integer.parseInt(crearProductoView.getTxtCodigo().getText());
         String nombre = (crearProductoView.getTxtNombre().getText());
-        Double precio = Double.parseDouble(crearProductoView.getTxtPrecio().getText());
+        double precio = Double.parseDouble(crearProductoView.getTxtPrecio().getText());
 
-        memoriaTemporal.crear(new Producto(codigo, nombre, precio));
-        mostrarInformacion("Producto creado exitosamente");
+        memoria.crear(new Producto(codigo, nombre, precio));
+        mostrarInformacion("Producto creado exitosamente",crearProductoView);
 
     }
 
     public void buscarProducto() {
-        Producto productoEncontrado = memoriaTemporal.buscar(Integer.parseInt(busquedaProductoView.getTxtCodigo().getText()));
+        Producto productoEncontrado = memoria.buscar(Integer.parseInt(busquedaProductoView.getTxtCodigo().getText()));
 
         if (productoEncontrado != null) {
-            busquedaProductoView.getTxtCodigoBuscado().setText(String.valueOf(productoEncontrado.getCodigo()));
-            busquedaProductoView.getTxtNombreBuscado().setText(String.valueOf(productoEncontrado.getNombre()));
+            
+            busquedaProductoView.getTxtNombreBuscado().setText((productoEncontrado.getNombre()));
             busquedaProductoView.getTxtPrecioBuscado().setText(String.valueOf(productoEncontrado.getPrecio()));
 
         } else {
-            mostrarInformacion("No se encontro el producto");
+            mostrarInformacion("No se encontro el producto",busquedaProductoView);
         }
 
     }
 
     private void eliminarProducto() {
-        Producto productoEncontrado = memoriaTemporal.buscar(Integer.parseInt(eliminarProductoView.getTxtCodigo().getText()));
+        Producto productoEncontrado = memoria.buscar(Integer.parseInt(eliminarProductoView.getTxtCodigo().getText()));
         
-        if (productoEncontrado != null) {
-            eliminarProductoView.getTxtCodigoBuscado().setText(String.valueOf(productoEncontrado.getCodigo()));
-            eliminarProductoView.getTxtNombreBuscado().setText(String.valueOf(productoEncontrado.getNombre()));
-            eliminarProductoView.getTxtPrecioBuscado().setText(String.valueOf(productoEncontrado.getPrecio()));
-            
-            int confirm = JOptionPane.showConfirmDialog(new JInternalFrame(), "Estas seguro que quieres eliminar??");
+        if (productoEncontrado != null) {     
+            int confirm = JOptionPane.showConfirmDialog(eliminarProductoView, "Estas seguro que quieres eliminar??");
             if(confirm == 0){
-                 memoriaTemporal.eliminar(Integer.parseInt(eliminarProductoView.getTxtCodigo().getText()));
+                 memoria.eliminar(Integer.parseInt(eliminarProductoView.getTxtCodigo().getText()));
             }
                    
         } else {
-            mostrarInformacion("Producto no encontrado");
+            mostrarInformacion("Producto no encontrado",eliminarProductoView);
         }
     }
 
@@ -123,22 +116,45 @@ public class ProductoController {
                 eliminarProducto();
             }
         });
+        
+        eliminarProductoView.getBtnBuscar().addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+
+                buscarEliminarProducto(); 
+
+            }
+
+          
+        });
 
     }
+      private void buscarEliminarProducto() {
+      Producto productoEncontrado = memoria.buscar(Integer.parseInt(eliminarProductoView.getTxtCodigo().getText()));
+
+        if (productoEncontrado != null) {
+            eliminarProductoView.getTxtNombreBuscado().setText(productoEncontrado.getNombre());
+            eliminarProductoView.getTxtPrecioBuscado().setText(String.valueOf(productoEncontrado.getPrecio()));
+
+        } else {
+            mostrarInformacion("No se encontro el producto",eliminarProductoView);
+        }                
+      
+      }
 
     private void actualizarProducto() {
 
-        int codigo = Integer.parseInt(actualizarProductoView.getTxtCodigo().getText());
+      
         String nombre = actualizarProductoView.getTxtNombreBuscado().getText();
         double precio = Double.parseDouble(actualizarProductoView.getTxtPrecioBuscado().getText());
 
-        boolean resultado = memoriaTemporal.actualizar(
+        boolean resultado = memoria.actualizar(
                 Integer.parseInt(actualizarProductoView.getTxtCodigo().getText()),
                 new Producto(Integer.parseInt(actualizarProductoView.getTxtCodigo().getText()), nombre, precio));
         if (resultado) {
-            mostrarInformacion("Se encontro el producto");
+            mostrarInformacion("Se encontro el producto",actualizarProductoView);
         } else {
-            mostrarInformacion("no se encontro el producto");
+            mostrarInformacion("no se encontro el producto",actualizarProductoView);
         }
     }
 
@@ -151,11 +167,37 @@ public class ProductoController {
 
             }
         });
+        
+        actualizarProductoView.getBtnBuscar().addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+
+                buscarActualizarProducto(); 
+
+            }
+
+            
+        });
 
     }
+    private void buscarActualizarProducto() {
+    Producto productoEncontrado = memoria.buscar(Integer.parseInt(actualizarProductoView.getTxtCodigo().getText()));
 
-    public void mostrarInformacion(String mensaje) {
-        JOptionPane.showMessageDialog(new JInternalFrame(), mensaje);
+        if (productoEncontrado != null) {
+            actualizarProductoView.getTxtNombreBuscado().setText(productoEncontrado.getNombre());
+            actualizarProductoView.getTxtPrecioBuscado().setText(String.valueOf(productoEncontrado.getPrecio()));
+
+        } else {
+            mostrarInformacion("No se encontro el producto",actualizarProductoView);
+        }        
+    }
+
+    public void mostrarInformacion(String mensaje ,JInternalFrame frame) {
+        JOptionPane.showMessageDialog(frame ,mensaje);
+    }
+    
+    public void enlistarProductos(ProductoPanel panel){
+    
     }
   
 

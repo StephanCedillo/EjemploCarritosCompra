@@ -8,4 +8,6 @@
 /Users/stephancedillo/NetBeansProjects/EjemploCarritoCompras/src/main/java/ups/edu/ec/carrito/views/BusquedaProductoView.java
 /Users/stephancedillo/NetBeansProjects/EjemploCarritoCompras/src/main/java/ups/edu/ec/carrito/views/CrearProductoView.java
 /Users/stephancedillo/NetBeansProjects/EjemploCarritoCompras/src/main/java/ups/edu/ec/carrito/views/EliminarProductoView.java
+/Users/stephancedillo/NetBeansProjects/EjemploCarritoCompras/src/main/java/ups/edu/ec/carrito/views/EnlistarProductoView.java
 /Users/stephancedillo/NetBeansProjects/EjemploCarritoCompras/src/main/java/ups/edu/ec/carrito/views/PrincipalView.java
+/Users/stephancedillo/NetBeansProjects/EjemploCarritoCompras/src/main/java/ups/edu/ec/carrito/views/ProductoPanel.java
