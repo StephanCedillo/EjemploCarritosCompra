@@ -1,9 +1,10 @@
 ups/edu/ec/carrito/controllers/ProductoController$4.class
 ups/edu/ec/carrito/models/Carrito.class
+ups/edu/ec/carrito/dao/ProductoDAO.class
 ups/edu/ec/carrito/models/Producto.class
 ups/edu/ec/carrito/controllers/ProductoController$3.class
-ups/edu/ec/carrito/controllers/ProductoController$5.class
 ups/edu/ec/carrito/views/PrincipalView.class
+ups/edu/ec/carrito/dao/ProductoDAOMemoria.class
 ups/edu/ec/carrito/controllers/ProductoController$1.class
 ups/edu/ec/carrito/views/PrincipalView$1.class
 ups/edu/ec/carrito/views/CrearProductoView.class

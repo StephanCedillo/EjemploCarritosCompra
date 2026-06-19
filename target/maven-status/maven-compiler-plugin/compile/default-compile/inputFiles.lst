@@ -1,4 +1,6 @@
 /Users/stephancedillo/NetBeansProjects/EjemploCarritoCompras/src/main/java/ups/edu/ec/carrito/controllers/ProductoController.java
+/Users/stephancedillo/NetBeansProjects/EjemploCarritoCompras/src/main/java/ups/edu/ec/carrito/dao/ProductoDAO.java
+/Users/stephancedillo/NetBeansProjects/EjemploCarritoCompras/src/main/java/ups/edu/ec/carrito/dao/ProductoDAOMemoria.java
 /Users/stephancedillo/NetBeansProjects/EjemploCarritoCompras/src/main/java/ups/edu/ec/carrito/models/Carrito.java
 /Users/stephancedillo/NetBeansProjects/EjemploCarritoCompras/src/main/java/ups/edu/ec/carrito/models/ItemCarrito.java
 /Users/stephancedillo/NetBeansProjects/EjemploCarritoCompras/src/main/java/ups/edu/ec/carrito/models/Producto.java
