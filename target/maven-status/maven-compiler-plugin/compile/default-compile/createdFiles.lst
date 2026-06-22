@@ -7,6 +7,7 @@ ups/edu/ec/carrito/controllers/ProductoController$5.class
 ups/edu/ec/carrito/views/EnlistarProductoView.class
 ups/edu/ec/carrito/views/PrincipalView.class
 ups/edu/ec/carrito/dao/ProductoDAOMemoria.class
+ups/edu/ec/carrito/controllers/ProductoController$7.class
 ups/edu/ec/carrito/controllers/ProductoController$1.class
 ups/edu/ec/carrito/views/PrincipalView$1.class
 ups/edu/ec/carrito/views/CrearProductoView.class

@@ -16,6 +16,7 @@ public class ProductoDAOMemoria implements ProductoDAO {
 
     private List<Producto> lista;
 
+    
     public ProductoDAOMemoria() {
         lista = new ArrayList<>();
     }
@@ -38,10 +39,10 @@ public class ProductoDAOMemoria implements ProductoDAO {
     }
 
     @Override
-    public boolean actualizar(int codigo, Producto producto) {
+    public boolean actualizar( Producto producto) {
         for (int i = 0; i < lista.size(); i++) {
             Producto productoEncontrado = lista.get(i);
-            if (productoEncontrado.getCodigo() == codigo) {
+            if (productoEncontrado.getCodigo() == producto.getCodigo()) {
                 lista.set(i, producto);
                 return true;
             }
@@ -58,6 +59,11 @@ public class ProductoDAOMemoria implements ProductoDAO {
         }
         return false;
 
+    }
+
+    @Override
+    public List<Producto> listar() {
+        return lista;
     }
 
 }

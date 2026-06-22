@@ -18,6 +18,7 @@ public class PrincipalView extends javax.swing.JFrame {
     private BusquedaProductoView busquedaProductoView;
     private EliminarProductoView eliminarProductoView;
     private ActualizarProductoView actualizarProductoView;
+    private EnlistarProductoView enlistarProductoView;
     private ProductoController productoController;
     private ProductoDAOMemoria productoDAO;
 
@@ -31,8 +32,9 @@ public class PrincipalView extends javax.swing.JFrame {
          busquedaProductoView = new BusquedaProductoView();
          eliminarProductoView = new EliminarProductoView();
          actualizarProductoView = new ActualizarProductoView();
+         enlistarProductoView = new EnlistarProductoView();
          
-        productoController = new ProductoController(productoDAO,crearProductoView,busquedaProductoView,eliminarProductoView,actualizarProductoView);
+        productoController = new ProductoController(productoDAO,crearProductoView,busquedaProductoView,eliminarProductoView,actualizarProductoView,enlistarProductoView);
         
         
 
@@ -54,6 +56,7 @@ public class PrincipalView extends javax.swing.JFrame {
         btnBuscarProducto = new javax.swing.JMenuItem();
         btnEliminarProducto = new javax.swing.JMenuItem();
         btnActualizarProducto = new javax.swing.JMenuItem();
+        btnEnlistarProducto = new javax.swing.JMenuItem();
         editMenu = new javax.swing.JMenu();
         cutMenuItem = new javax.swing.JMenuItem();
         copyMenuItem = new javax.swing.JMenuItem();
@@ -82,6 +85,11 @@ public class PrincipalView extends javax.swing.JFrame {
         btnActualizarProducto.setText("Actualizar");
         btnActualizarProducto.addActionListener(this::btnActualizarProductoActionPerformed);
         Menu.add(btnActualizarProducto);
+
+        btnEnlistarProducto.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_L, 0));
+        btnEnlistarProducto.setText("Listar");
+        btnEnlistarProducto.addActionListener(this::btnEnlistarProductoActionPerformed);
+        Menu.add(btnEnlistarProducto);
 
         menuBar.add(Menu);
 
@@ -154,6 +162,14 @@ public class PrincipalView extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_btnEliminarProductoActionPerformed
 
+    private void btnEnlistarProductoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEnlistarProductoActionPerformed
+         if (!enlistarProductoView.isVisible()) {
+            desktopPane.remove(enlistarProductoView);
+            enlistarProductoView.setVisible(true);
+            desktopPane.add(enlistarProductoView);
+        }
+    }//GEN-LAST:event_btnEnlistarProductoActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -195,6 +211,7 @@ public class PrincipalView extends javax.swing.JFrame {
     private javax.swing.JMenuItem btnBuscarProducto;
     private javax.swing.JMenuItem btnCrearProducto;
     private javax.swing.JMenuItem btnEliminarProducto;
+    private javax.swing.JMenuItem btnEnlistarProducto;
     private javax.swing.JMenuItem copyMenuItem;
     private javax.swing.JMenuItem cutMenuItem;
     private javax.swing.JDesktopPane desktopPane;

@@ -4,6 +4,8 @@
  */
 package ups.edu.ec.carrito.dao;
 
+import java.util.ArrayList;
+import java.util.List;
 import ups.edu.ec.carrito.models.Producto;
 
 /**
@@ -14,6 +16,9 @@ public interface ProductoDAO {
     
     void crear(Producto producto);
     Producto buscar(int codigo);
-    boolean actualizar(int codigo,Producto producto);
+    boolean actualizar(Producto producto);
     boolean eliminar(int codigo);
+    List<Producto> listar();
+
+    
 }
